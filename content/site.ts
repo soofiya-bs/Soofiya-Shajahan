@@ -8,7 +8,7 @@ export const site = {
   url,
   title: "Soofiya Shajahan, AI Engineer",
   description:
-    "AI Engineer open to roles in the UAE. I build AI tools used at three colleges and a training academy, with the security and testing to match.",
+    "AI Engineer open to roles in the UAE. I build AI tools with 2,000+ users, and the security and testing to match.",
   email: "soofiyashajahan@gmail.com",
   linkedin: "https://www.linkedin.com/in/soofiya-binth-shajahan",
   instagram: "https://www.instagram.com/soofiya.bs/",
@@ -17,7 +17,7 @@ export const site = {
   github: undefined as string | undefined,
   status: "Open to AI Engineer roles in the UAE",
   intro:
-    "I'm Soofiya Shajahan, an AI Engineer. My platforms are used at three colleges and a training academy.",
+    "I'm Soofiya Shajahan, an AI Engineer. My platforms have 2,000+ users.",
 };
 
 export const nav = [

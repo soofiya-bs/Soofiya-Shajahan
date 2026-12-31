@@ -6,5 +6,5 @@ export const size = ogSize;
 export const contentType = "image/png";
 
 export default function Image() {
-  return ogImage("I build AI tools real people use to save time.", "Used at three colleges and a training academy");
+  return ogImage("I build AI tools real people use to save time.", "2,000+ users");
 }
