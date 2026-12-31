@@ -139,8 +139,6 @@ export default function Home() {
         </ol>
       </Section>
 
-      <Section id="articles" title="Articles" intro="I write about building AI and learning to code, on Medium and LinkedIn."><Articles /></Section>
-
       <Section id="about" title="About me">
         <div className="mt-11 grid gap-4.5 lg:grid-cols-[1fr_1.15fr]">
           <div className="flex flex-col justify-center gap-4.5 rounded-[28px] bg-lav p-6.5 text-lg sm:p-8.5">
@@ -164,6 +162,8 @@ export default function Home() {
           </div>
         </div>
       </Section>
+
+      <Section id="articles" title="Articles" intro="I write about building AI and learning to code, on Medium and LinkedIn."><Articles /></Section>
     </>
   );
 }
