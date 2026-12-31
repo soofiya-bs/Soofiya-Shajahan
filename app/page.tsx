@@ -1,5 +1,6 @@
 import { Cormorant_Garamond } from "next/font/google";
 import Image from "next/image";
+import { Articles } from "@/components/Articles";
 import { AskForm } from "@/components/AskForm";
 import { Projects } from "@/components/Projects";
 import { QrDemo } from "@/components/QrDemo";
@@ -20,7 +21,7 @@ const person = {
   jobTitle: site.role,
   url: site.url,
   email: `mailto:${site.email}`,
-  sameAs: [site.linkedin, site.instagram, site.github].filter(Boolean),
+  sameAs: [site.linkedin, site.instagram, site.medium, site.github].filter(Boolean),
   knowsLanguage: ["en", "ml"],
 };
 
@@ -137,6 +138,8 @@ export default function Home() {
           ))}
         </ol>
       </Section>
+
+      <Section id="articles" title="Articles" intro="I write about building AI and learning to code, on Medium and LinkedIn."><Articles /></Section>
 
       <Section id="about" title="About me">
         <div className="mt-11 grid gap-4.5 lg:grid-cols-[1fr_1.15fr]">

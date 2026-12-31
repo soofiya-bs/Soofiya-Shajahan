@@ -12,6 +12,7 @@ export const site = {
   email: "soofiyashajahan@gmail.com",
   linkedin: "https://www.linkedin.com/in/soofiya-binth-shajahan",
   instagram: "https://www.instagram.com/soofiya.bs/",
+  medium: "https://medium.com/@soofiyabs",
   /** Set this to show the GitHub links. Hidden while undefined. */
   github: undefined as string | undefined,
   status: "Open to AI Engineer roles in the UAE",
@@ -23,6 +24,7 @@ export const nav = [
   { label: "Work", href: "/#work" },
   { label: "How I build", href: "/#how" },
   { label: "Experience", href: "/#experience" },
+  { label: "Articles", href: "/#articles" },
   { label: "About", href: "/#about" },
   { label: "Contact", href: "/#contact" },
 ] as const;

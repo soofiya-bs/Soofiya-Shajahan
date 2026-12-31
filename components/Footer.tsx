@@ -11,20 +11,20 @@ export function Footer() {
       <div className="mx-auto max-w-[1360px] rounded-[30px] bg-ink px-6 pt-9 pb-7 text-white shadow-[0_24px_60px_-24px_#25223899] sm:rounded-[44px] sm:px-10 sm:pt-12 lg:px-16 lg:pt-15 lg:pb-9">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[2.2fr_1fr_1.8fr_1.6fr] lg:gap-12">
           <div>
-            <h2 className="max-w-[15em] text-[21px] leading-snug font-medium">Soofiya is an AI Engineer, moving to the UAE</h2>
-            <a href={`mailto:${site.email}`} className={`${link} mt-2 text-[15px] font-medium text-plum-text`}>
+            <h2 className="mb-3 text-sm font-medium tracking-normal text-plum-text">Contact</h2>
+            <a href={`mailto:${site.email}`} className={`${link} text-[17px] font-medium`}>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="2" /><path d="M2 4.500l6 4.500 6-4.500" /></svg>
               {site.email}
             </a>
           </div>
           <nav aria-labelledby="footer-explore">
-            <h3 id="footer-explore" className="mb-3 text-sm font-medium tracking-normal text-plum-text">Explore</h3>
+            <h2 id="footer-explore" className="mb-3 text-sm font-medium tracking-normal text-plum-text">Explore</h2>
             <ul className="text-[15px] text-plum-text">
               {nav.map((item) => <li key={item.href}><a href={item.href} className={link}>{item.label}</a></li>)}
             </ul>
           </nav>
           <div>
-            <h3 className="mb-3 text-sm font-medium tracking-normal text-plum-text">Follow me</h3>
+            <h2 className="mb-3 text-sm font-medium tracking-normal text-plum-text">Follow me</h2>
             <ul className="flex flex-wrap gap-x-5 text-[15px]">
               <li><a href={site.instagram} className={link}>
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="4" /><circle cx="8" cy="8" r="3" /><circle cx="11.7" cy="4.3" r=".5" fill="currentColor" /></svg>
@@ -33,6 +33,10 @@ export function Footer() {
               <li><a href={site.linkedin} className={link}>
                 <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="3" fill="currentColor" /><g stroke="#252238" strokeWidth="1.7" fill="none"><path d="M4.700 6.800V12M7.500 12V6.800M7.500 9.200c0-3 3.900-3 3.900 0V12" /></g><circle cx="4.700" cy="4.500" r="1" fill="#252238" /></svg>
                 LinkedIn
+              </a></li>
+              <li><a href={site.medium} className={link}>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="4.500" cy="8" r="4" /><ellipse cx="11" cy="8" rx="2" ry="3.800" /><ellipse cx="14.700" cy="8" rx=".8" ry="3.400" /></svg>
+                Medium
               </a></li>
               {site.github && <li><a href={site.github} className={link}>GitHub</a></li>}
             </ul>
