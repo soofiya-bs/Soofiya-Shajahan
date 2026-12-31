@@ -1,5 +1,7 @@
 # Soofiya Shajahan, portfolio
 
+Live site: https://soofiya-shajahan.vercel.app
+
 A portfolio with three engineering case studies and two working demos: a rotating signed QR code, and an assistant that answers only from the site's own content.
 
 ## How it fits together
