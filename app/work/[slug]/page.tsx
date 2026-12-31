@@ -34,6 +34,8 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         {project.link && <a href={project.link.href} className="mt-4 inline-flex min-h-11 items-center font-semibold underline decoration-2 underline-offset-4">{project.link.label}</a>}
       </header>
 
+      <Image {...project.image} alt={project.image.alt} preload sizes="(min-width: 1064px) 1000px, 94vw" style={{ maxWidth: Math.min(project.image.width, 1000) }} className="mx-auto h-auto w-full rounded-[28px] border border-line" />
+
       <section aria-labelledby="problem">
         <h2 id="problem" className={heading}>The problem</h2>
         <p className="mt-4 max-w-3xl text-xl text-pretty text-soft">{study.problem}</p>
@@ -70,13 +72,6 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         <section aria-labelledby="next">
           <h2 id="next" className={heading}>What I&apos;d improve next</h2>
           <ul className="mt-4 max-w-3xl list-disc space-y-2 pl-6 text-lg">{study.improveNext.map((i) => <li key={i}>{i}</li>)}</ul>
-        </section>
-      )}
-
-      {study.screenshots && (
-        <section aria-labelledby="screens">
-          <h2 id="screens" className={`${heading} mb-6`}>Screenshots</h2>
-          <div className="grid gap-6 sm:grid-cols-2">{study.screenshots.map((s) => <Image key={s.src} {...s} alt={s.alt} sizes="(min-width: 640px) 50vw, 100vw" className="h-auto w-full rounded-2xl border border-line" />)}</div>
         </section>
       )}
 

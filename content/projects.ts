@@ -23,8 +23,14 @@ export interface CaseStudy {
   safeguards: string[];
   /** Hidden until Soofiya writes it. */
   improveNext?: string[];
-  /** Real screenshots only, with student details hidden. */
-  screenshots?: { src: string; alt: string; width: number; height: number }[];
+}
+
+/** Real screens only, with nobody's personal details in them. */
+export interface Screenshot {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
 }
 
 export interface Project {
@@ -37,13 +43,14 @@ export interface Project {
   highlights: string[];
   stack: string[];
   link?: { label: string; href: string };
-  cover?: string;
+  image: Screenshot;
   caseStudy?: CaseStudy;
 }
 
 export const projects: Project[] = [
   {
     id: "placement",
+    image: { src: "/apps/placement.jpg", alt: "Placement dashboard with the share of students placed, offers, median package and a chart by branch", width: 800, height: 488 },
     name: "AI Campus Placement Platform",
     result: "Used by three colleges",
     text: "Drafts job forms, reviews resumes and runs mock interviews that follow up on each student's answers.",
@@ -51,7 +58,6 @@ export const projects: Project[] = [
     tint: "lav",
     highlights: ["Every AI output is validated", "Prompt-injection defences", "Data isolated for each college"],
     stack: ["Claude API", "TypeScript", "NestJS", "Next.js", "PostgreSQL"],
-    cover: "/covers/placement.svg",
     caseStudy: {
       slug: "campus-placement",
       summary: "A placement platform where AI does the typing, plain code decides who is eligible, and an officer checks the result.",
@@ -95,6 +101,7 @@ export const projects: Project[] = [
   },
   {
     id: "academic-manager",
+    image: { src: "/apps/academic-manager.jpg", alt: "Sign-in page of the Skillage Assessment Tracker", width: 1078, height: 486 },
     name: "Skillage Academic Manager",
     result: "Used by about 600 people",
     text: "Assigns and grades work, builds timetables with clash detection and answers staff questions by voice.",
@@ -103,7 +110,6 @@ export const projects: Project[] = [
     highlights: ["Role-based access for six roles", "CSRF protection and strict CSP", "Tested for 5,000 people"],
     stack: ["FastAPI", "React", "TypeScript", "PostgreSQL", "Claude"],
     link: { label: "Live, sign-in required", href: "https://skillage-assessment-tracker.vercel.app/" },
-    cover: "/covers/academic-manager.svg",
     caseStudy: {
       slug: "academic-manager",
       summary: "One place for Skillage Academy to assign, grade and rank student work, plan timetables and spot students who need help.",
@@ -147,6 +153,7 @@ export const projects: Project[] = [
   },
   {
     id: "qr-attendance",
+    image: { src: "/apps/qr-attendance.jpg", alt: "Home page of the attendance platform, with the heading Attendance that takes itself", width: 1068, height: 472 },
     name: "QR Attendance Platform",
     result: "Used by three colleges",
     text: "Codes change every 15 seconds. Forged or expired scans are refused.",
@@ -154,7 +161,6 @@ export const projects: Project[] = [
     tint: "sky",
     highlights: ["Every scan cryptographically signed", "Row-level security in PostgreSQL", "99 rules and API tests"],
     stack: ["TypeScript", "Next.js", "Fastify", "PostgreSQL", "Redis"],
-    cover: "/covers/qr-attendance.svg",
     caseStudy: {
       slug: "qr-attendance",
       summary: "Attendance by QR code, where each code works for 15 seconds and every scan is signed.",
@@ -198,6 +204,7 @@ export const projects: Project[] = [
   },
   {
     id: "student-feedback",
+    image: { src: "/apps/student-feedback.jpg", alt: "Sign-in page of the Skillage Feedback Quality Record", width: 1068, height: 474 },
     name: "AI Student Feedback Platform",
     result: "Used by about 450 people",
     text: "Turned a paper form into an online system with AI-written reports, voice questions and Excel export. The app calculates the scores and the AI only explains them.",
@@ -208,6 +215,7 @@ export const projects: Project[] = [
   },
   {
     id: "resume-ai",
+    image: { src: "/apps/resume-ai.jpg", alt: "ResumeAI page for uploading a resume and adding a job description", width: 1062, height: 500 },
     name: "ResumeAI",
     result: "Live, with 30 automated tests",
     text: "Scores resumes and finds missing job keywords. Every AI response is validated with Pydantic, and resume text is treated as untrusted input.",
@@ -219,6 +227,7 @@ export const projects: Project[] = [
   },
   {
     id: "evermi",
+    image: { src: "/apps/evermi.jpg", alt: "Evermi shop home page with Mia, the voice assistant, listening", width: 1074, height: 482 },
     name: "Evermi",
     result: "In development",
     text: "I'm guiding delivery of a custom shop for a startup. Mia, its voice and text assistant, recommends only from approved catalog data.",
@@ -229,7 +238,7 @@ export const projects: Project[] = [
   },
 ];
 
-export type CaseProject = Project & { caseStudy: CaseStudy; cover: string };
-export const caseProjects = projects.filter((p): p is CaseProject => Boolean(p.caseStudy && p.cover));
+export type CaseProject = Project & { caseStudy: CaseStudy };
+export const caseProjects = projects.filter((p): p is CaseProject => Boolean(p.caseStudy));
 export const moreProjects = projects.filter((p) => !p.caseStudy);
 export const findCase = (slug: string) => caseProjects.find((p) => p.caseStudy.slug === slug);

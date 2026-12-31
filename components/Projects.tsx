@@ -1,8 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { caseProjects, moreProjects } from "@/content/projects";
+import { caseProjects, moreProjects, type Screenshot } from "@/content/projects";
 import { ProjectFilter } from "./ProjectFilter";
 import { Arrow, tints } from "./ui";
+
+function Shot({ image }: { image: Screenshot }) {
+  return (
+    <Image {...image} alt={image.alt} sizes="(min-width: 1264px) 365px, (min-width: 1024px) 30vw, (min-width: 576px) 516px, 90vw" className="aspect-[2/1] w-full rounded-[18px] border border-line object-cover object-top" />
+  );
+}
 
 export function Projects() {
   return (
@@ -10,9 +16,7 @@ export function Projects() {
       <ul className="mx-auto grid max-w-[540px] gap-6 lg:max-w-none lg:grid-cols-3">
         {caseProjects.map((p) => (
           <li key={p.id} data-tags={p.tags.join(" ")} className="relative flex flex-col rounded-[28px] border border-line bg-white p-3 transition-shadow hover:shadow-[0_18px_40px_-24px_#252238aa]">
-            <div className={`overflow-hidden rounded-[18px] px-3 ${p.id === "qr-attendance" ? "pt-6" : "py-3"} ${tints[p.tint]}`}>
-              <Image src={p.cover} alt="" width={400} height={290} unoptimized className="block h-auto w-full" />
-            </div>
+            <Shot image={p.image} />
             <div className="flex flex-1 flex-col items-start p-3 pt-5 text-body">
               <p className="text-[15px] font-semibold text-violet">{p.result}</p>
               <h3 className="mt-1 mb-2.5 text-[22px] leading-tight text-ink">{p.name}</h3>
@@ -36,13 +40,16 @@ export function Projects() {
       </ul>
       <ul className="mx-auto mt-6 grid max-w-[540px] gap-6 lg:max-w-none lg:grid-cols-3">
         {moreProjects.map((p) => (
-          <li key={p.id} data-tags={p.tags.join(" ")} className={`flex flex-col items-start rounded-[28px] p-6 text-soft ${tints[p.tint]}`}>
+          <li key={p.id} data-tags={p.tags.join(" ")} className={`flex flex-col rounded-[28px] p-3 text-soft ${tints[p.tint]}`}>
+            <Shot image={p.image} />
+            <div className="flex flex-1 flex-col items-start p-3 pt-5">
             <p className="text-[15px] font-semibold text-violet-deep">{p.result}</p>
             <h3 className="mt-1 mb-2.5 text-[22px] leading-tight text-ink">{p.name}</h3>
             <p>{p.text}</p>
             {p.highlights.length > 0 && <p className="mt-2.5 font-medium text-ink">{p.highlights.join(". ")}.</p>}
             {p.stack.length > 0 && <p className="mt-3 font-mono text-[13px]">{p.stack.join(", ")}</p>}
             {p.link && <a href={p.link.href} className="mt-3 inline-flex min-h-11 items-center font-semibold text-ink underline decoration-2 underline-offset-4">{p.link.label}</a>}
+            </div>
           </li>
         ))}
       </ul>
