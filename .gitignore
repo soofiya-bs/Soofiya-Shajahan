@@ -1,0 +1,15 @@
+node_modules
+.next
+next-env.d.ts
+*.tsbuildinfo
+.env*
+!.env.example
+playwright-report
+test-results
+reports
+.vercel
+
+# Kept on this computer only
+design
+.claude
+CONTENT_TODO.md

@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-grotesk), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+@theme {
+  --color-ink: #252238;
+  --color-body: #575270;
+  --color-soft: #3f3a58;
+  --color-violet: #5b45b8;
+  --color-violet-deep: #4a36a3;
+  --color-page: #fbfafe;
+  --color-line: #e3def0;
+  --color-lav: #e4ddfb;
+  --color-mint: #cdefe0;
+  --color-peach: #ffdccb;
+  --color-sky: #d3e7fc;
+  --color-butter: #ffedb8;
+  --color-coral: #ffbda3;
+  --color-plum-line: #443f5e;
+  --color-plum-text: #c5bfdc;
+}
+
+@layer base {
+  html { scroll-padding-top: 6rem; }
+  body { background: var(--color-page); color: var(--color-ink); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { letter-spacing: -0.03em; font-weight: 600; text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--color-violet); outline-offset: 3px; }
+  footer :focus-visible { outline-color: var(--color-coral); }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 79rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.125rem, 2.5vw, 2rem);
+}
+
+/* Project filter: the wrapper holds the chosen filter, and cards without that tag are hidden. */
+[data-filter="ai"] [data-tags]:not([data-tags~="ai"]),
+[data-filter="fullstack"] [data-tags]:not([data-tags~="fullstack"]),
+[data-filter="education"] [data-tags]:not([data-tags~="education"]) { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition: none !important; animation: none !important; }
+}
