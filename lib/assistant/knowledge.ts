@@ -18,7 +18,7 @@ export const sources: Source[] = [
   { id: "how", label: "How I build", href: "/#how", text: [...steps.map((s) => s.text), ...choices.map((c) => `${c.title} (${c.project}): ${c.text}`)].join(". ") },
   { id: "skills", label: "Skills", href: "/#skills", text: skills.map((s) => `${s.group}: ${s.items}. Used in: ${s.where}`).join(". ") },
   { id: "experience", label: "Experience", href: "/#experience", text: experience.map((e) => `${e.when}: ${e.role}, ${e.place}. ${e.text ?? ""}`).join(" ") },
-  { id: "articles", label: "Articles", href: "/#articles", text: articles.map((a) => `"${a.title}" (${a.date}, ${a.links.map((l) => l.site).join(" and ")}): ${a.summary}`).join(" ") },
+  { id: "articles", label: "Articles", href: "/#articles", text: articles.map((a) => `"${a.title}" (${a.date}, ${a.href}): ${a.summary}`).join(" ") },
   { id: "about", label: "About", href: "/#about", text: [about.lead, ...about.body, ...about.education.map((e) => `${e.title}, ${e.detail}`), ...about.certificates.map((c) => `Certificate: ${c.title}, ${c.detail}`)].join(" ") },
   ...projects.map((p) => {
     const study = p.caseStudy;
