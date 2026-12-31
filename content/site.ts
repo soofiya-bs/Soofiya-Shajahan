@@ -17,7 +17,7 @@ export const site = {
   github: undefined as string | undefined,
   status: "Open to AI Engineer roles in the UAE",
   intro:
-    "I'm Soofiya Shajahan, an AI Engineer. My platforms have 2,000+ users.",
+    "I'm Soofiya Shajahan, an AI Engineer. My products save time for 2,000+ people.",
 };
 
 export const nav = [
